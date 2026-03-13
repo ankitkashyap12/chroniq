@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: chroniq-demo
+  datasource:
+    url: jdbc:h2:mem:chroniq
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: always
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: ChroniqDemoScheduler
+            instanceId: AUTO
+          jobStore:
+            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.H2Delegate
+            tablePrefix: QRTZ_
+            useProperties: false
+            isClustered: false
+          threadPool:
+            class: org.quartz.simpl.SimpleThreadPool
+            threadCount: 10
+            threadPriority: 5
+
+server:
+  port: 8080
+
+logging:
+  level:
+    io.timeforge.chroniq: DEBUG
